@@ -10,7 +10,7 @@ SRC_URI = " \
 INSANE_SKIP += "src-uri-bad"
 
 # Careful! When updating the version, also npm-shrinkwrap.json must be updated
-SRC_URI[sha256sum] = "c2d2f5d731b16f7a07aa6749237e38a559e3a6b3cce7191dea47013b9b5f8d83"
+SRC_URI[sha256sum] = "c9a07e6a9de62ffaf83807d4508a227b3e095f299e880b05a9ed2fd7f54097aa"
 
 inherit npm-online-install
 
