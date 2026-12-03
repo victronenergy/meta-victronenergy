@@ -44,6 +44,7 @@ SRC_URI += "\
     file://0029-connection-check-if-gateway-is-permitted-for-service.patch \
     file://0030-make-sure-__connman_service_ipconfig_indicate_state-.patch \
     file://0031-fix-a-typo-do_ipv4-should-be-do_ipv6.patch \
+    file://0032-rtnl-read-netlink-dump-replies-of-up-to-8-KiB.patch \
     file://main.conf \
     file://connmand-watch.sh \
 "

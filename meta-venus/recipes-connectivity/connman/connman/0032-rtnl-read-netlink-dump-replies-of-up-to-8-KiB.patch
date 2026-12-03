@@ -1,0 +1,35 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Dirk-Jan Faber <dfaber@victronenergy.com>
+Date: Thu, 3 Dec 2026 08:08:17 +0000
+Subject: [PATCH] rtnl: read netlink dump replies of up to 8 KiB
+
+On systems with pages larger than 4 KiB, the kernel sends dump replies
+of up to 8 KiB. connman reads them into 4096 bytes, so the rest of each
+reply is lost without a warning.
+
+On a Raspberry Pi 5 (16 KiB pages) the first link dump holds lo, sit0,
+ip6tnl0 and eth0, so connman doesn't see eth0 when it starts. At boot a
+later link event for eth0 hides this. When connman restarts later, it
+first takes eth0 down, and nothing brings it up again.
+
+Upstream-Status: Pending
+
+Assisted-by: Claude:claude-opus-5-5
+---
+ src/rtnl.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/rtnl.c b/src/rtnl.c
+index a62fd8d1..01c07183 100644
+--- a/src/rtnl.c
++++ b/src/rtnl.c
+@@ -1461,7 +1461,8 @@ static void rtnl_message(void *buf, size_t len)
+ 
+ static gboolean netlink_event(GIOChannel *chan, GIOCondition cond, gpointer data)
+ {
+-	unsigned char buf[4096];
++	/* Pages over 4 KiB, as on a Raspberry Pi 5, give dump replies of 8 KiB */
++	unsigned char buf[8192];
+ 	struct sockaddr_nl nladdr;
+ 	socklen_t addr_len = sizeof(nladdr);
+ 	ssize_t status;
