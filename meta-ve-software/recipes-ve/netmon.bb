@@ -7,7 +7,8 @@ inherit daemontools
 
 RDEPENDS:${PN} = "\
     python3-core \
-    python3-pyroute2 \
+    python3-io \
+    python3-logging \
 "
 
 SRC_URI = "\
