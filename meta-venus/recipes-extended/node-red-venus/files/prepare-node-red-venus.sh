@@ -44,3 +44,19 @@ if [ "$(stat -c %U "$VICTRON_MODULES" 2>/dev/null)" != root ]; then
 	rm -rf "$VICTRON_MODULES"
 	mkdir "$VICTRON_MODULES"
 fi
+
+# npm installs the stale nodes again at every palette install while
+# package.json lists them. A failure here must not keep Node-RED from starting.
+if [ -f "$NODE_RED/package.json" ]; then
+	node - "$NODE_RED/package.json" victron-vrm-api node-red-contrib-s2 <<'EOF' || true
+const fs = require('fs')
+const [file, ...stale] = process.argv.slice(2)
+const pkg = JSON.parse(fs.readFileSync(file, 'utf8'))
+const listed = stale.filter(name => pkg.dependencies?.[name])
+if (listed.length) {
+	listed.forEach(name => delete pkg.dependencies[name])
+	fs.writeFileSync(file, JSON.stringify(pkg, null, 4) + '\n')
+	console.log(`Removed ${listed.join(', ')} from ${file}`)
+}
+EOF
+fi
