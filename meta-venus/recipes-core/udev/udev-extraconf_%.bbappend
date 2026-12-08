@@ -31,6 +31,8 @@ SRC_URI:append:sunxi = " \
 "
 
 do_install:append() {
+    lib_udev=${D}${nonarch_base_libdir}/udev
+
     install -m 0755 ${UNPACKDIR}/mount.sh ${D}${sysconfdir}/udev/scripts
 
     install -d ${D}/${sysconfdir}/udev/mount.blacklist.d
@@ -39,10 +41,10 @@ do_install:append() {
     install -m 0644 ${UNPACKDIR}/mount.blacklist.machine \
         ${D}/${sysconfdir}/udev/mount.blacklist.d/machine
 
-    install -m 0755 -d ${D}${base_libdir}/udev
-    install -m 0755 ${UNPACKDIR}/bt-config ${D}${base_libdir}/udev
-    install -m 0755 ${UNPACKDIR}/bt-remove ${D}${base_libdir}/udev
-    install -m 0755 ${UNPACKDIR}/display-hotplug ${D}${base_libdir}/udev
+    install -m 0755 -d ${lib_udev}
+    install -m 0755 ${UNPACKDIR}/bt-config ${lib_udev}
+    install -m 0755 ${UNPACKDIR}/bt-remove ${lib_udev}
+    install -m 0755 ${UNPACKDIR}/display-hotplug ${lib_udev}
 
     install -m 0644 ${UNPACKDIR}/bluetooth.rules ${D}/${sysconfdir}/udev/rules.d
     install -m 0644 ${UNPACKDIR}/display-hotplug.rules ${D}/${sysconfdir}/udev/rules.d
@@ -61,9 +63,9 @@ do_install:append() {
 
     if [ "${VENUS_WLAN_AP}" = 1 ]; then
         install -m 0644 ${UNPACKDIR}/wlan.rules ${D}${sysconfdir}/udev/rules.d
-        install -m 0755 ${UNPACKDIR}/wlan-init ${D}${base_libdir}/udev
-        install -m 0755 ${UNPACKDIR}/wlan-rename ${D}${base_libdir}/udev
-        install -m 0755 ${UNPACKDIR}/wlan-update ${D}${base_libdir}/udev
+        install -m 0755 ${UNPACKDIR}/wlan-init ${lib_udev}
+        install -m 0755 ${UNPACKDIR}/wlan-rename ${lib_udev}
+        install -m 0755 ${UNPACKDIR}/wlan-update ${lib_udev}
     fi
 }
 
@@ -72,7 +74,7 @@ do_install:append:ccgx() {
 }
 
 do_install:append:einstein() {
-    install -m 0755 ${UNPACKDIR}/sunxi-losc-status ${D}${base_libdir}/udev
+    install -m 0755 ${UNPACKDIR}/sunxi-losc-status ${lib_udev}
 }
 
 do_install:append:sunxi() {
