@@ -16,13 +16,13 @@ do_compile() {
 }
 
 do_install () {
-    install -d ${D}${datadir}/${PN}
+    install -d ${D}${datadir}/${BPN}
     for feed in ${FEEDS}; do
-        install -m 0644 ${S}/opkg-$feed.conf ${D}${datadir}/${PN}
+        install -m 0644 ${S}/opkg-$feed.conf ${D}${datadir}/${BPN}
     done
 
     install -d ${D}${sysconfdir}/opkg
-    ln -s ${datadir}/${PN}/opkg-release.conf ${D}${sysconfdir}/opkg/venus.conf
+    ln -s ${datadir}/${BPN}/opkg-release.conf ${D}${sysconfdir}/opkg/venus.conf
 }
 
 
