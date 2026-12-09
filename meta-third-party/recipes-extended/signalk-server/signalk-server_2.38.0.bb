@@ -34,7 +34,7 @@ DAEMONTOOLS_DOWN = "1"
 USERADD_PACKAGES = "${PN}"
 USERADD_PARAM:${PN} = "-d /data/conf/signalk -r -p '*' -s /bin/false -G dialout signalk"
 
-DEFAULTS = "${D}${nonarch_libdir}/node_modules/${PN}/defaults"
+DEFAULTS = "${D}${nonarch_libdir}/node_modules/${BPN}/defaults"
 
 do_install:append() {
     # remove hardware specific files, fixes error like this:
@@ -42,18 +42,18 @@ do_install:append() {
     # Architecture did not match (AArch64, expected ARM) on
     # /work/ [..] /prebuilds/linux-arm64/node.napi.armv8.node
 
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/@serialport/bindings-cpp/prebuilds/android-arm
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/@serialport/bindings-cpp/prebuilds/android-arm64
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/@serialport/bindings-cpp/prebuilds/darwin-x64+arm64
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/@serialport/bindings-cpp/prebuilds/linux-arm64
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/@serialport/bindings-cpp/prebuilds/linux-arm
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/@serialport/bindings-cpp/prebuilds/linux-x64
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/@serialport/bindings-cpp/prebuilds/win32-ia32
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/@serialport/bindings-cpp/prebuilds/win32-x64
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/@serialport/bindings-cpp/prebuilds/android-arm
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/@serialport/bindings-cpp/prebuilds/android-arm64
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/@serialport/bindings-cpp/prebuilds/darwin-x64+arm64
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/@serialport/bindings-cpp/prebuilds/linux-arm64
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/@serialport/bindings-cpp/prebuilds/linux-arm
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/@serialport/bindings-cpp/prebuilds/linux-x64
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/@serialport/bindings-cpp/prebuilds/win32-ia32
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/@serialport/bindings-cpp/prebuilds/win32-x64
     # The prebuilds of bare-fs, bare-path and bare-url are addons for the
     # Bare runtime; Node.js never loads them (tar-stream uses bare-fs only
     # under Bare).
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/bare-*/prebuilds
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/bare-*/prebuilds
 
     # this directory keeps the default settings. start-signalk.sh copies them
     # to the data partition on first boot.
@@ -65,13 +65,13 @@ do_install:append() {
     install -m 0644 ${UNPACKDIR}/signalk-n2kais-to-nmea0183.json ${DEFAULTS}
     install -m 0644 ${UNPACKDIR}/sk-to-nmea0183.json ${DEFAULTS}
     install -m 0644 ${UNPACKDIR}/venus.json ${DEFAULTS}
-    install -m 0755 ${UNPACKDIR}/get-mfd-announce-address.sh ${D}${nonarch_libdir}/node_modules/${PN}/
+    install -m 0755 ${UNPACKDIR}/get-mfd-announce-address.sh ${D}${nonarch_libdir}/node_modules/${BPN}/
 
     mkdir -p ${D}${bindir}
     install -m 0755 ${UNPACKDIR}/prepare-signalk.sh ${D}${bindir}
     install -m 0755 ${UNPACKDIR}/start-signalk.sh ${D}${bindir}
 
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/put/test
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/put/test
     rm -rf ${D}/usr/node_modules
 
     find "${D}${nonarch_libdir}" -depth -type d -name "examples" -exec rm -rf {} \;
@@ -101,8 +101,8 @@ do_install:append() {
     find "${D}${nonarch_libdir}" -name ".package-lock.json" -delete
 
     # Build tools - only used during development, not at runtime
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/webpack
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/terser
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/webpack
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/terser
 
     # Moment.js browser bundles - Node.js uses the package main entry, not min/
     find "${D}${nonarch_libdir}" -path "*/moment/min/*" -delete
