@@ -9,6 +9,8 @@ import time
 import traceback
 
 from pyroute2 import IPRoute
+from pyroute2.netlink.rtnl import (RTMGRP_LINK, RTMGRP_IPV4_IFADDR,
+                                   RTMGRP_IPV4_ROUTE)
 
 log = logging.getLogger()
 
@@ -110,18 +112,27 @@ def do_updates(ip):
     changes.clear()
 
 def monitor():
+    # Use separate netlink sockets for queries and for event
+    # notifications. Issuing requests on the bound socket makes pyroute2
+    # keep unconsumed broadcast messages around, leading to unbounded
+    # memory growth on busy networks.
     ip = IPRoute()
-    ip.bind()
+
+    # Only link, IPv4 address and IPv4 route events are acted upon.
+    # Subscribing to all groups also delivers an event for every IPv6
+    # router advertisement, which can arrive every few seconds.
+    ev = IPRoute()
+    ev.bind(groups=RTMGRP_LINK | RTMGRP_IPV4_IFADDR | RTMGRP_IPV4_ROUTE)
 
     p = select.poll()
-    p.register(ip, select.POLLIN)
+    p.register(ev, select.POLLIN)
 
     update_route(ip)
     last_update = time.time()
 
     while True:
         if p.poll(1000):
-            msg = ip.get()
+            msg = ev.get()
             for m in msg:
                 try:
                     handle_msg(ip, m)
