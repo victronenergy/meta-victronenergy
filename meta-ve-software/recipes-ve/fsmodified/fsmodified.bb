@@ -11,10 +11,10 @@ do_configure:prepend() {
 }
 
 do_compile() {
-    ${CC} ${CFLAGS} ${LDFLAGS} ${S}/${PN}.c -o ${PN} -lext2fs
+    ${CC} ${CFLAGS} ${LDFLAGS} ${S}/${BPN}.c -o ${BPN} -lext2fs
 }
 
 do_install() {
     install -d ${D}${sbindir}
-    install -m 755 ${PN} ${D}${sbindir}
+    install -m 755 ${BPN} ${D}${sbindir}
 }
