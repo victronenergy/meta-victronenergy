@@ -23,7 +23,7 @@ do_install:prepend() {
 
 do_install:append() {
     # Remove hardware specific files
-    rm ${D}${NPM_INSTALLDIR}${nonarch_libdir}/node_modules/${PN}/bin/node-red-pi
+    rm ${D}${NPM_INSTALLDIR}${nonarch_libdir}/node_modules/${BPN}/bin/node-red-pi
     rm ${D}${NPM_INSTALLDIR}${nonarch_libdir}/node_modules/node-red/node_modules/npm/lib/utils/completion.sh
     rm ${D}${bindir}/node-red-pi
 
@@ -41,7 +41,7 @@ do_install:append() {
     find "${D}${nonarch_libdir}" -name "example.png" -delete
 
     # Docs
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/docs
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/docs
 
     # Browser-only JS bundles
     find "${D}${nonarch_libdir}" -name "ZSchema-browser*.js" -delete
@@ -53,8 +53,8 @@ do_install:append() {
     find "${D}${nonarch_libdir}" -name ".package-lock.json" -delete
 
     # Build tools - only used during development, not at runtime
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/webpack
-    rm -rf ${D}${nonarch_libdir}/node_modules/${PN}/node_modules/terser
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/webpack
+    rm -rf ${D}${nonarch_libdir}/node_modules/${BPN}/node_modules/terser
 
     # Moment.js browser bundles - Node.js uses the package main entry, not min/
     find "${D}${nonarch_libdir}" -path "*/moment/min/*" -delete
