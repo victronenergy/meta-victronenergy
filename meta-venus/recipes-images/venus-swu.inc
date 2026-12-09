@@ -1,6 +1,7 @@
 python () {
     dn = os.path.dirname(d.getVar('FILE'))
-    pn = d.getVar('PN')
+    ml = d.getVar('MLPREFIX')
+    pn = d.getVar('BPN')
     pl = pn.split('-')
     pv = pl.pop()
     pb = '-'.join(pl)
@@ -10,7 +11,7 @@ python () {
     d.appendVar('FILESEXTRAPATHS', ':'.join(fp))
 
     if pv == d.getVar('SWU_VERSION'):
-        d.appendVar('PROVIDES', pb)
+        d.appendVar('PROVIDES', ' ' + ml + pb)
 
     if pv != '1':
         pl.append(pv)
@@ -31,6 +32,7 @@ LIC_FILES_CHKSUM = "file://${COREBASE}/meta/COPYING.MIT;md5=3da9cfbcb788c80a0384
 PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 VENUS_IMAGE = "venus-image"
+VENUS_IMAGE:prepend = "${MLPREFIX}"
 VENUS_IMAGE_FILE = "${VENUS_IMAGE}-${MACHINE}.${ROOT_FSTYPE}"
 VENUS_VERSION = "${BUILDNAME} ${DISTRO_VERSION}"
 
