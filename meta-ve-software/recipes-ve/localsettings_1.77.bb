@@ -14,7 +14,7 @@ SRC_URI = " \
 SRCREV = "c0b65b322a73bff107ced04ab0fd3b2c3fb78368"
 S = "${WORKDIR}/git"
 
-DAEMONTOOLS_RUN = "${@softlimit(d, data=100000000, stack=1000000, all=100000000)} ${bindir}/${PN}.py --path=/data/conf"
+DAEMONTOOLS_RUN = "${@softlimit(d, data=100000000, stack=1000000, all=100000000)} ${bindir}/${BPN}.py --path=/data/conf"
 
 RDEPENDS:${PN} += " \
     python3-core \
