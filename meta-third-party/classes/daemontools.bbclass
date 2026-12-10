@@ -19,11 +19,11 @@ DAEMONTOOLS_TMPFS = "0"
 DAEMONTOOLS_TMPFS:venus = "1"
 
 DAEMONTOOLS_COMMON_SERVICES_DIR = "/opt/victronenergy/service"
-DAEMONTOOLS_SERVICE_DIR ?= "${DAEMONTOOLS_COMMON_SERVICES_DIR}/${PN}"
+DAEMONTOOLS_SERVICE_DIR ?= "${DAEMONTOOLS_COMMON_SERVICES_DIR}/${BPN}"
 
 DAEMONTOOLS_COMMON_TEMPLATES_DIR = "/opt/victronenergy/service-templates"
 DAEMONTOOLS_TEMPLATE_CONF_DIR = "${DAEMONTOOLS_COMMON_TEMPLATES_DIR}/conf"
-DAEMONTOOLS_TEMPLATE_DIR ?= "${DAEMONTOOLS_COMMON_TEMPLATES_DIR}/${PN}"
+DAEMONTOOLS_TEMPLATE_DIR ?= "${DAEMONTOOLS_COMMON_TEMPLATES_DIR}/${BPN}"
 
 python () {
     pkg = d.getVar('DAEMON_PN', True)
@@ -58,10 +58,10 @@ def softlimit(d, data=None, stack=None, all=None):
 
 DAEMONTOOLS_preinst() {
     if test "x$D" = "x"; then
-        if [ -d ${DAEMONTOOLS_SERVICES_DIR}/${PN} ]; then
-            echo "Stopping ${PN}"
-            svc -d ${DAEMONTOOLS_SERVICES_DIR}/${PN}
-            svc -d ${DAEMONTOOLS_SERVICES_DIR}/${PN}/log
+        if [ -d ${DAEMONTOOLS_SERVICES_DIR}/${BPN} ]; then
+            echo "Stopping ${DAEMON}"
+            svc -d ${DAEMONTOOLS_SERVICES_DIR}/${BPN}
+            svc -d ${DAEMONTOOLS_SERVICES_DIR}/${BPN}/log
         fi
     fi
 }
@@ -69,24 +69,24 @@ DAEMONTOOLS_preinst() {
 DAEMONTOOLS_postinst() {
     if test "x$D" = "x"; then
         if [ "${DAEMONTOOLS_TMPFS}" -eq "1" ]; then
-            mkdir -p ${DAEMONTOOLS_SERVICES_DIR}/${PN}
-            cp -a ${DAEMONTOOLS_SERVICE_DIR}/* ${DAEMONTOOLS_SERVICES_DIR}/${PN}
+            mkdir -p ${DAEMONTOOLS_SERVICES_DIR}/${BPN}
+            cp -a ${DAEMONTOOLS_SERVICE_DIR}/* ${DAEMONTOOLS_SERVICES_DIR}/${BPN}
         fi
     fi
 }
 
 DAEMONTOOLS_prerm() {
     if test "x$D" = "x"; then
-        echo "Stopping ${PN}"
-        svc -d ${DAEMONTOOLS_SERVICES_DIR}/${PN}
-        svc -d ${DAEMONTOOLS_SERVICES_DIR}/${PN}/log
+        echo "Stopping ${DAEMON}"
+        svc -d ${DAEMONTOOLS_SERVICES_DIR}/${BPN}
+        svc -d ${DAEMONTOOLS_SERVICES_DIR}/${BPN}/log
     fi
 }
 
 # opkg forgets to remove symlinks, dpkg doesn't so check if still there
 DAEMONTOOLS_postrm() {
-    if [ -d ${DAEMONTOOLS_SERVICES_DIR}/${PN} ]; then
-        rm -rf ${DAEMONTOOLS_SERVICES_DIR}/${PN}
+    if [ -d ${DAEMONTOOLS_SERVICES_DIR}/${BPN} ]; then
+        rm -rf ${DAEMONTOOLS_SERVICES_DIR}/${BPN}
     fi
 }
 
@@ -152,7 +152,7 @@ do_install:append() {
 
     install -d ${SERVICE}
     echo "#!/bin/sh" > ${SERVICE}/run
-    echo "echo \"*** starting ${PN} ***\"" >> ${SERVICE}/run
+    echo "echo \"*** starting ${BPN} ***\"" >> ${SERVICE}/run
     echo "exec 2>&1" >> ${SERVICE}/run
     echo ". ${sysconfdir}/profile.d/profile.sh" >> ${SERVICE}/run
 
@@ -166,7 +166,7 @@ do_install:append() {
     echo "#!/bin/sh" > ${SERVICE}/log/run
     echo "exec 2>&1" >> ${SERVICE}/log/run
     if [ "x${DAEMONTOOLS_LOG_DIR}" = "x" ]; then
-        DAEMONTOOLS_LOG_DIR="${DAEMONTOOLS_LOG_DIR_PREFIX}/${PN}"
+        DAEMONTOOLS_LOG_DIR="${DAEMONTOOLS_LOG_DIR_PREFIX}/${BPN}"
     fi
     echo "exec multilog t s25000 n4 ${DAEMONTOOLS_LOG_DIR}" >> ${SERVICE}/log/run
     chmod 755 ${SERVICE}/log/run
@@ -179,7 +179,7 @@ do_install:append() {
     if [ ${DAEMONTOOLS_SERVICE_SYMLINK} = "1" ]; then
         install -d ${D}${DAEMONTOOLS_SERVICES_DIR}
         if [ ${DAEMONTOOLS_TMPFS} = "0" ]; then
-            ln -s ${DAEMONTOOLS_SERVICE_DIR} ${D}${DAEMONTOOLS_SERVICES_DIR}/${PN}
+            ln -s ${DAEMONTOOLS_SERVICE_DIR} ${D}${DAEMONTOOLS_SERVICES_DIR}/${BPN}
         fi
     fi
 }
