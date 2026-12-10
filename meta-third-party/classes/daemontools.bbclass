@@ -1,5 +1,12 @@
 DAEMON_PN ?= "${PN}"
 
+python () {
+    mlp = d.getVar('MLPREFIX', True)
+    dpn = d.getVar('DAEMON_PN', True).removeprefix(mlp)
+    d.setVar('DAEMON_PN', dpn)
+    d.setVar('DAEMON_MLPN', mlp + dpn)
+}
+
 # venus gets daemontools-run-venus and all other distro's daemontools-run
 DAEMONTOOLS = "daemontools-run"
 DAEMONTOOLS:venus = "daemontools-run-venus"
@@ -26,8 +33,8 @@ DAEMONTOOLS_TEMPLATE_CONF_DIR = "${DAEMONTOOLS_COMMON_TEMPLATES_DIR}/conf"
 DAEMONTOOLS_TEMPLATE_DIR ?= "${DAEMONTOOLS_COMMON_TEMPLATES_DIR}/${BPN}"
 
 python () {
-    pkg = d.getVar('DAEMON_PN', True)
-    d.appendVar('RDEPENDS:' + pkg, ' ${DAEMONTOOLS}')
+    pkg = d.getVar('DAEMON_MLPN', True)
+    d.appendVar('RDEPENDS:' + pkg, ' ${MLPREFIX}${DAEMONTOOLS}')
     d.appendVar('FILES:' + pkg, ' ${DAEMONTOOLS_SERVICES_DIR} ${DAEMONTOOLS_SERVICE_DIR} ${DAEMONTOOLS_COMMON_TEMPLATES_DIR}')
 }
 
@@ -138,7 +145,7 @@ python populate_packages_daemontools () {
 
     pkgs = d.getVar('DAEMONTOOLS_SERVICES', True)
     if pkgs == None:
-        pkgs = d.getVar('DAEMON_PN', True)
+        pkgs = d.getVar('DAEMON_MLPN', True)
         packages = (d.getVar('PACKAGES', True) or "").split()
         if not pkgs in packages and packages != []:
             pkgs = packages[0]
