@@ -15,7 +15,7 @@ DEPENDS = "avahi"
 RDEPENDS:${PN} = "avahi-daemon"
 
 INITSCRIPT_PACKAGES = "${PN}"
-INITSCRIPT_NAME:${PN} = "${PN}.sh"
+INITSCRIPT_NAME:${PN} = "${BPN}.sh"
 INITSCRIPT_PARAMS:${PN} = "start 99 5 . stop 1 6 ."
 
 inherit update-rc.d
@@ -30,5 +30,5 @@ do_install() {
     install -m 0755 ${B}/venus-mdns-aliases ${D}${sbindir}
 
     install -d ${D}/${sysconfdir}/init.d
-    install -m 0755 ${WORKDIR}/init.rc ${D}/${sysconfdir}/init.d/${PN}.sh
+    install -m 0755 ${WORKDIR}/init.rc ${D}/${sysconfdir}/init.d/${BPN}.sh
 }
