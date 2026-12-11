@@ -6,7 +6,7 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 SRC_URI = "git://github.com/victronenergy/venus-www.git;branch=master;protocol=https"
 SRC_URI += "file://create-venus-session-dir"
 
-SRCREV = "4fae142662da27cd7a0412db649d952540ff899c"
+SRCREV = "6e88ae0a6c8add02d5ea9a17c6aded431249320f"
 S = "${WORKDIR}/git"
 
 inherit www
