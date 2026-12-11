@@ -1,0 +1,49 @@
+Subject: [PATCH] use the json module of the standard library instead of orjson
+
+orjson 3.10.6 to 3.13.0 has CVE-2026-111182, CVE-2026-111186,
+CVE-2026-111189, CVE-2026-120505 and CVE-2026-120506, and there is no
+fixed upstream release:
+https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/
+
+json is slower, but not so that it matters: on an Ekrano GX it parses
+the power update a Shelly sends about once a second in 170 us, against
+49 us for orjson.
+
+json.dumps() turns int, float, bool and None keys into strings, as
+orjson does with OPT_NON_STR_KEYS. The separators and ensure_ascii=False
+make the same compact UTF-8 output as orjson.
+
+Upstream-Status: Pending
+---
+diff --git a/aioshelly/json.py b/aioshelly/json.py
+index 3b8b815..b41d142 100644
+--- a/aioshelly/json.py
++++ b/aioshelly/json.py
+@@ -1,11 +1,10 @@
+ """JSON helper."""
+ 
++import json
+ from typing import Any
+ 
+-import orjson
+-
+-JSONDecodeError = orjson.JSONDecodeError
+-json_loads = orjson.loads
++JSONDecodeError = json.JSONDecodeError
++json_loads = json.loads
+ 
+ 
+ def json_encoder_default(obj: Any) -> Any:
+@@ -17,8 +16,9 @@ def json_encoder_default(obj: Any) -> Any:
+ 
+ def json_dumps(data: Any) -> str:
+     """Dump json string."""
+-    return orjson.dumps(
++    return json.dumps(
+         data,
+-        option=orjson.OPT_NON_STR_KEYS,
++        ensure_ascii=False,
++        separators=(",", ":"),
+         default=json_encoder_default,
+-    ).decode("utf-8")
++    )
