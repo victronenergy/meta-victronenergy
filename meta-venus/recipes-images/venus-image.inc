@@ -34,9 +34,10 @@ IMAGE_NAME = "${IMAGE_BASENAME}-${MACHINE}-${DATETIME}-${DISTRO_VERSION}"
 IMAGE_NAME[vardepsexclude] += "DATETIME"
 
 python () {
-    pn = d.getVar('PN').split('-', 2)
+    ml = d.getVar('MLPREFIX')
+    pn = d.getVar('BPN').split('-', 2)
     img_type = pn[2] if len(pn) > 2 else 'normal'
-    d.setVar('VENUS_IMAGE_TYPE', img_type)
+    d.setVar('VENUS_IMAGE_TYPE', ml + img_type)
 }
 
 fakeroot do_image_type() {
