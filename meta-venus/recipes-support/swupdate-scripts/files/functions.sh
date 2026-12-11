@@ -15,6 +15,15 @@ get_altrootfs() {
     esac
 }
 
+# a beta feed is named beta-<name>, see set-swu-feed.sh
+valid_beta_feed() {
+    case $1 in
+        beta-|beta-*[!a-z0-9-]*) return 1 ;;
+        beta-*) return 0 ;;
+    esac
+    return 1
+}
+
 lock_file=/var/lock/swupdate
 
 # create lock file, return error if it already exists
