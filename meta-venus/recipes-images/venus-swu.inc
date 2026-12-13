@@ -48,7 +48,7 @@ python () {
 # it will be ensured they are built before creating swupdate image
 IMAGE_DEPENDS = "${VENUS_IMAGE} ${BOOT_IMAGE}"
 
-do_swuimage[depends] += "virtual/bootloader:do_deploy"
+do_swuimage[depends] += "${BOOTLOADER}:do_deploy"
 
 IMAGE_NAME = "${IMAGE_BASENAME}-${MACHINE}-${BUILDNAME}-${DISTRO_VERSION}"
 
