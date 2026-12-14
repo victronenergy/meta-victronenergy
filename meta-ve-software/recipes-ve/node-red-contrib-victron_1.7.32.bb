@@ -15,5 +15,5 @@ SRC_URI[sha256sum] = "c9a07e6a9de62ffaf83807d4508a227b3e095f299e880b05a9ed2fd7f5
 inherit npm-online-install
 
 do_install:append() {
-	rm -rf ${D}${nonarch_libdir}/node_modules/@victronenergy/${PN}/node_modules/put/test
+	rm -rf ${D}${nonarch_libdir}/node_modules/@victronenergy/${BPN}/node_modules/put/test
 }
