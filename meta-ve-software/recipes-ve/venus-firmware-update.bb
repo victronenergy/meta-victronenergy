@@ -27,7 +27,7 @@ SRC_URI:append:einstein = "\
 SCRIPTDIR = "/usr/share/openocd/site"
 FILES:${PN} += "${SCRIPTDIR}"
 
-INITSCRIPT_NAME = "${PN}"
+INITSCRIPT_NAME = "${BPN}"
 INITSCRIPT_PARAMS = "start 95 S ."
 
 do_install() {
@@ -35,7 +35,7 @@ do_install() {
     install -m 0755 ${UNPACKDIR}/venus-firmware-update ${D}${bindir}
 
     install -d ${D}${sysconfdir}/init.d
-    install -m 0755 ${UNPACKDIR}/init ${D}${sysconfdir}/init.d/${PN}
+    install -m 0755 ${UNPACKDIR}/init ${D}${sysconfdir}/init.d/${BPN}
 }
 
 do_install:append:einstein() {
