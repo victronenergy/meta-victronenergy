@@ -11,7 +11,6 @@ RDEPENDS:${PN} += "\
     cargo \
     chrony \
     devmem2 \
-    dbus-heatpump-control \
     dfu-util \
     file \
     gcc-sanitizers \
