@@ -15,8 +15,8 @@ SRC_URI = "\
     file://netmon \
 "
 
-DAEMONTOOLS_RUN = "${bindir}/${PN}"
-DAEMONTOOLS_LOG_DIR = "${DAEMONTOOLS_LOG_DIR_PREFIX}/${PN}"
+DAEMONTOOLS_RUN = "${bindir}/${BPN}"
+DAEMONTOOLS_LOG_DIR = "${DAEMONTOOLS_LOG_DIR_PREFIX}/${BPN}"
 
 do_install () {
     install -d ${D}${bindir}
