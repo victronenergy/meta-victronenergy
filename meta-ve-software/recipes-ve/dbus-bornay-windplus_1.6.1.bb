@@ -15,10 +15,10 @@ inherit gmakevelib
 inherit daemontools
 inherit python-compile
 
-DAEMONTOOLS_RUN = "${@softlimit(d, data=100000000, stack=1000000, all=100000000)} ${bindir}/${PN}.py --serial TTY"
+DAEMONTOOLS_RUN = "${@softlimit(d, data=100000000, stack=1000000, all=100000000)} ${bindir}/${BPN}.py --serial TTY"
 DAEMONTOOLS_DOWN = "1"
 DAEMONTOOLS_SERVICE_SYMLINK = "0"
-DAEMONTOOLS_LOG_DIR = "${DAEMONTOOLS_LOG_DIR_PREFIX}/${PN}.TTY"
+DAEMONTOOLS_LOG_DIR = "${DAEMONTOOLS_LOG_DIR_PREFIX}/${BPN}.TTY"
 DAEMONTOOLS_SERVICE_DIR = "${DAEMONTOOLS_TEMPLATE_DIR}"
 
 RDEPENDS:${PN} = " \
