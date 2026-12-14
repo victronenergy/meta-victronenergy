@@ -11,7 +11,7 @@ UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
 SRC_URI = "gitsm://github.com/victronenergy/${BPN}.git;protocol=https;branch=master"
 SRCREV = "5e6138214526ac216c8fb85044ab5e2750c6ec24"
 S = "${WORKDIR}/git"
-DAEMONTOOLS_RUN = "${@softlimit(d, data=100000000, stack=1000000, all=100000000)} ${bindir}/${PN}.py"
+DAEMONTOOLS_RUN = "${@softlimit(d, data=100000000, stack=1000000, all=100000000)} ${bindir}/${BPN}.py"
 
 inherit daemontools gmakevelib python-compile
 
