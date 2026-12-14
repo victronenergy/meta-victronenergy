@@ -20,7 +20,7 @@ python do_getname() {
 
     s = d.getVar("S")
     w = d.getVar("WORKDIR")
-    pn = d.getVar("PN")
+    pn = d.getVar("BPN")
     with open(os.path.join(s, "package.json"), "r") as f:
         package = json.load(f)
     with open(os.path.join(w, "nodename"), "w") as f:
@@ -115,7 +115,7 @@ python do_binlinks() {
 
     s = d.getVar("S")
     b = d.getVar("NPM_BUILD")
-    pn = d.getVar("PN")
+    pn = d.getVar("BPN")
     with open(os.path.join(s, "package.json"), "r") as f:
         package = json.load(f)
     if "bin" in package:
