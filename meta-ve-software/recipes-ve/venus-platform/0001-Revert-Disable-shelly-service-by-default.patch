@@ -1,0 +1,28 @@
+From 1a995eff79c1ea42c0009f96056faf0c41214f37 Mon Sep 17 00:00:00 2001
+From: Jeroen Hofstee <jhofstee@victronenergy.com>
+Date: Tue, 15 Dec 2026 12:10:45 +0100
+Subject: [PATCH] Revert "Disable shelly service by default"
+
+This depends on the localsettings migration.
+
+This reverts commit db59e9833b3683b4b64a5abb9012d774f25b065c.
+---
+ src/application.cpp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/application.cpp b/src/application.cpp
+index 6c11979..a4829dc 100644
+--- a/src/application.cpp
++++ b/src/application.cpp
+@@ -350,7 +350,7 @@ public:
+ 		add("Services/MqttLocal", 0, 0, 2);
+ 		add("Services/NodeRed", 0, 0, 2);
+ 		add("Services/OpportunityLoads", 0, 0, 1);
+-		add("Services/Shelly", 0, 0, 1);
++		add("Services/Shelly", 1, 0, 1);
+ 		add("Services/SignalK", 0, 0, 1);
+ 		// Note: only for debugging over tcp/ip, _not_ socketcan itself...
+ 		add("Services/Socketcand", 0, 0, 1);
+-- 
+2.53.0
+

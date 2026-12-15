@@ -11,6 +11,7 @@ SRC_URI = " \
     file://can.inc \
     file://venus_dbus_bridge_template.conf \
     file://venus_rpc_bridge_template.conf \
+    file://0001-Revert-Disable-shelly-service-by-default.patch \
 "
 SRCREV = "82ffcea84e992e26cacefc418296c8c880e1e974"
 S = "${WORKDIR}/git"
