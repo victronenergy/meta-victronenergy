@@ -60,6 +60,13 @@ SWUPDATE_IMAGES = "\
 
 SWU_EXTRA_IMAGES ?= ""
 
+# TEMP: the file that asks preinstalled-apps to install its apps, on the
+# machines of the special beta.
+SWU_EXTRA_IMAGES:append:einstein = " preinstalled-apps-pending"
+SWU_EXTRA_IMAGES:append:nanopi = " preinstalled-apps-pending"
+SWU_EXTRA_IMAGES:append:k3 = " preinstalled-apps-pending"
+do_swuimage[depends] += "preinstalled-apps:do_deploy"
+
 python () {
     for n in d.getVar('SWUPDATE_IMAGES').split():
         d.setVarFlag('SWUPDATE_IMAGES_NOAPPEND_MACHINE', n, '1')

@@ -17,6 +17,7 @@ RDEPENDS:${PN} += " \
     dbus-vebus-to-pvinverter \
     javascript-vnc-client \
     localsettings \
+    preinstalled-apps \
     venus-extension-manager \
 	venus-dynamicess \
 "

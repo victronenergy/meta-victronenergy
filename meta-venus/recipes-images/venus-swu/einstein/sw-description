@@ -16,6 +16,12 @@ software =
 			);
 		};
 		copy1: {
+			files: (
+				{
+					filename = "preinstalled-apps-pending";
+					path = "/data/preinstalled-apps-pending";
+				}
+			);
 			images: (
 				{
 					filename =~ "${VENUS_IMAGE_FILE}";
@@ -36,6 +42,12 @@ software =
 			);
 		};
 		copy2: {
+			files: (
+				{
+					filename = "preinstalled-apps-pending";
+					path = "/data/preinstalled-apps-pending";
+				}
+			);
 			images: (
 				{
 					filename =~ "${VENUS_IMAGE_FILE}";
