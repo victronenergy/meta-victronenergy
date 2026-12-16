@@ -42,9 +42,9 @@ DAEMONTOOLS_SCRIPT = ". /etc/profile.d/qt6.sh && exec ${@softlimit(d, data=76800
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
 SRC_URI = " \
     gitsm://github.com/victronenergy/gui-v2.git;branch=main;protocol=ssh;user=git \
-    file://0001-GUI-plugins-install-gui-v2-plugin-compiler.py-as-a-p.patch \
+    file://0001-Gui-Plugins-install-the-python-scripts-as-programs.patch \
 "
-SRCREV = "85cba0205aa65f46fc5e72462446e52118a01466"
+SRCREV = "54ea3f95f3b002ec67fac669baf9b0cb658d836f"
 S = "${WORKDIR}/git"
 
 do_install:append() {
@@ -53,6 +53,9 @@ do_install:append() {
 
 FILES:${PN}-plugin-compiler = " \
     ${bindir}/gui-v2-plugin-compiler.py \
+    ${bindir}/gui-v2-branding-plugin-compiler.py \
+    ${bindir}/gui-v2-gxa-builder.py \
+    ${bindir}/gui-v2-gxb-builder.py \
     ${bindir}/branding-properties.json \
     ${bindir}/guiplugins-api.json \
 "

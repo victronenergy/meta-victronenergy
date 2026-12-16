@@ -5,7 +5,7 @@ SRC_URI = " \
 	file://calc-gui-v2-wasm-sha26.sh \
 	file://localsettings \
 "
-SRC_URI[sha256sum] = "efe5facd4ea6b8910aa7e2c3798b5cbcbcc9812ab568f46e80d156707e5c7f49"
+SRC_URI[sha256sum] = "e5ed04875451a0e225e40203b5fc19657acc6ccc76d4a311e4f49e0c41550981"
 S = "${UNPACKDIR}/wasm"
 
 inherit localsettings www

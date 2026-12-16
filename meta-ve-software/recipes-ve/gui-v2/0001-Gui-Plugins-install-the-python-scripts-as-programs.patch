@@ -1,0 +1,35 @@
+From 1bc20d1be1ac5741ebb21b53794d78fe3683ca42 Mon Sep 17 00:00:00 2001
+From: Jeroen Hofstee <jhofstee@victronenergy.com>
+Date: Wed, 16 Dec 2026 16:45:24 +0100
+Subject: [PATCH] Gui Plugins: install the python scripts as programs
+
+When installing them as files, they won't get the exectuble
+bit set and hence cannot be run directly. Install them as
+programs instead.
+---
+ cmake/ModuleVenus.cmake | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/cmake/ModuleVenus.cmake b/cmake/ModuleVenus.cmake
+index 321a24e2..5f972d99 100644
+--- a/cmake/ModuleVenus.cmake
++++ b/cmake/ModuleVenus.cmake
+@@ -63,11 +63,14 @@ install(
+         pages
+     DESTINATION ${VENUS_QML_INSTALL_DIR}/Victron/VenusOS)
+ install(
+-    FILES
++    PROGRAMS
+         ${PROJECT_SOURCE_DIR}/tools/gui-v2-plugin-compiler.py
+         ${PROJECT_SOURCE_DIR}/tools/gui-v2-branding-plugin-compiler.py
+         ${PROJECT_SOURCE_DIR}/tools/gui-v2-gxa-builder.py
+         ${PROJECT_SOURCE_DIR}/tools/gui-v2-gxb-builder.py
++    DESTINATION ${VENUS_QML_INSTALL_DIR})
++install(
++    FILES
+         ${PROJECT_SOURCE_DIR}/tools/guiplugins-api.json
+         ${PROJECT_SOURCE_DIR}/tools/branding-properties.json
+     DESTINATION ${VENUS_QML_INSTALL_DIR})
+-- 
+2.53.0
+
