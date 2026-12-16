@@ -7,13 +7,13 @@ RDEPENDS:${PN} += "can-utils connman flashmq mk2vsc qtbase-plugin-qopensslbacken
 
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
 SRC_URI = " \
-    gitsm://github.com/victronenergy/venus-platform.git;branch=master;protocol=ssh;user=git \
+    gitsm://github.com/nmbath/venus-platform.git;branch=mbath/venus-app-manager;protocol=https \
     file://can.inc \
     file://venus_dbus_bridge_template.conf \
     file://venus_rpc_bridge_template.conf \
     file://0001-Revert-Disable-shelly-service-by-default.patch \
 "
-SRCREV = "bc5f22a460253ca14dbc0f35bc7c5b674bada255"
+SRCREV = "1a59faf7e9f79429ca55331ccf2c38262b15b32f"
 S = "${WORKDIR}/git"
 
 DAEMONTOOLS_RUN = "${@softlimit(d, data=100000000, stack=1000000, all=100000000)} ${bindir}/venus-platform"
