@@ -1,0 +1,38 @@
+From 322170aa3358b7e07d9a3c3d14c9f7689dd9385e Mon Sep 17 00:00:00 2001
+From: Jeroen Hofstee <jhofstee@victronenergy.com>
+Date: Thu, 17 Dec 2026 07:10:33 +0000
+Subject: [PATCH] support older setuptools
+
+Scarthgap has setuptools 69.1.1, which does not support the SPDX license
+expression with license-files and fails the setuptools>=77 build
+requirement. Use the license table and the build requirement of v0.8.1.
+
+Upstream-Status: Inappropriate [older setuptools]
+---
+ pyproject.toml | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pyproject.toml b/pyproject.toml
+index 50468a0..9e76da3 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -1,5 +1,5 @@
+ [build-system]
+-requires = ["setuptools>=77", "setuptools_scm"]
++requires = ["setuptools>=42", "setuptools_scm"]
+ build-backend = "setuptools.build_meta"
+ 
+ [project]
+@@ -10,8 +10,7 @@ authors = [
+ description = "S2 Protocol Python Wrapper"
+ dynamic = ["version"]
+ readme = "README.rst"
+-license = "Apache-2.0"
+-license-files = ["LICENSE"]
++license = {text = "Apache-2.0"}
+ requires-python = ">=3.11, < 3.16"
+ dependencies = [
+     "pydantic>=2.8.2",
+-- 
+2.43.0
+

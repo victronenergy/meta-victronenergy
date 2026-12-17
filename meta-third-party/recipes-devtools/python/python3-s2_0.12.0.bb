@@ -17,9 +17,10 @@ RDEPENDS:${PN} += " \
     python3-typing-extensions \
 "
 
+UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
 SRC_URI = "git://github.com/flexiblepower/s2-python.git;branch=main;protocol=https"
-SRC_URI += "file://0001-fix-license-entry.patch"
-SRCREV = "169af01bf46d13d48834f18ed135a8f2ba91638c"
+SRC_URI += "file://0001-support-older-setuptools.patch"
+SRCREV = "9848e38eaf2218643e922395db5df3bfe3190632"
 S = "${WORKDIR}/git"
 
 inherit python_setuptools_build_meta
