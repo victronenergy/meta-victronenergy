@@ -10,7 +10,7 @@ SRC_URI = " \
     file://com.victronenergy.system.conf \
     file://localsettings \
 "
-SRCREV = "8390dd65b3c31e81a34bb7ea2c152bd30d1b3cf0"
+SRCREV = "0f3f70a280ba556665146c72b652d6a9d3fd35f4"
 S = "${WORKDIR}/git"
 
 RDEPENDS:${PN} = " \
