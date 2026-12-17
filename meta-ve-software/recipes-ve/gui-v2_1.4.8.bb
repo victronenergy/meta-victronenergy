@@ -44,7 +44,7 @@ SRC_URI = " \
     gitsm://github.com/victronenergy/gui-v2.git;branch=main;protocol=ssh;user=git \
     file://0001-Gui-Plugins-install-the-python-scripts-as-programs.patch \
 "
-SRCREV = "54ea3f95f3b002ec67fac669baf9b0cb658d836f"
+SRCREV = "0d8fcf42ff6fdee51ddbc90d83ad03e3209f72d9"
 S = "${WORKDIR}/git"
 
 do_install:append() {
