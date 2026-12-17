@@ -34,7 +34,7 @@ UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
 SRC_URI = " \
     gitsm://github.com/victronenergy/gui-v2.git;branch=v3.80;protocol=ssh;user=git \
 "
-SRCREV = "c5a938ee2c53e33dd7a4f31ffd8a6f441b1872e3"
+SRCREV = "5e17427023354b85d12601ae77408f93e0bc0166"
 S = "${WORKDIR}/git"
 
 do_install:append() {
