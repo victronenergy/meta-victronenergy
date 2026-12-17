@@ -4,7 +4,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=5d5b72f0438f97f350694bf9e756ffdf"
 
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
 SRC_URI = "gitsm://github.com/victronenergy/venus-dynamicess.git;branch=main;protocol=https"
-SRCREV = "2440c257d3f2787fd0da13de951e5ff8d10359e2"
+SRCREV = "eb72712d5cf7200d6a453ba6782fb3158e459c0b"
 S = "${WORKDIR}/git"
 
 inherit daemontools-template python-compile ve_package
