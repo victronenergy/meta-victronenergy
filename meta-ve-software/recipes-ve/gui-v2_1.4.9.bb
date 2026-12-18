@@ -42,9 +42,8 @@ DAEMONTOOLS_SCRIPT = ". /etc/profile.d/qt6.sh && exec ${@softlimit(d, data=76800
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
 SRC_URI = " \
     gitsm://github.com/victronenergy/gui-v2.git;branch=main;protocol=ssh;user=git \
-    file://0001-Gui-Plugins-install-the-python-scripts-as-programs.patch \
 "
-SRCREV = "0d8fcf42ff6fdee51ddbc90d83ad03e3209f72d9"
+SRCREV = "6a2a3fbf9b7887a2de15574a53a1347c6cee3fdb"
 S = "${WORKDIR}/git"
 
 do_install:append() {
