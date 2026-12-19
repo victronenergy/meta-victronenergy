@@ -7,8 +7,9 @@ DEPENDS = "dbus openssl"
 inherit cmake pkgconfig
 
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
-SRC_URI = "git://github.com/victronenergy/dbus-flashmq.git;branch=master;protocol=https"
-SRCREV = "9539cfd9ab535087ec6a393f94cd2f0d0d77a8e4"
+# TEMP: mbath/venus-package-manager, on the fork, follows venus-extension-manager.
+SRC_URI = "git://github.com/nmbath/dbus-flashmq.git;branch=mbath/venus-package-manager;protocol=https"
+SRCREV = "5c4d2d83d3b2bcc476dd8f3c6327ebe44beb00e8"
 S = "${WORKDIR}/git"
 EXTRA_OECMAKE = "-DCMAKE_BUILD_TYPE=Release"
 
