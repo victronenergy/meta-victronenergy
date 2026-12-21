@@ -1,0 +1,104 @@
+From 00711d9c2508a3a024741157b88609369793c40c Mon Sep 17 00:00:00 2001
+From: Izak Burger <iburger@victronenergy.com>
+Date: Mon, 23 Nov 2026 16:10:23 +0200
+Subject: [PATCH] batterysense: ignore selected temperature sensor when STS is
+ off
+
+The temperature sensor selection is only accessible in the GUI when
+Shared Temperature Sense is enabled. If STS is later turned off, or
+forced off by a managed battery, the old selection persisted and kept
+overriding the battery's own temperature. Treat the selection as
+default whenever STS is off.
+
+https://github.com/victronenergy/venus/issues/1725
+
+Assisted-by: Claude:claude-opus-5-5
+---
+ delegates/batterysense.py  |  5 ++++
+ tests/batterysense_test.py | 54 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+
+diff --git a/delegates/batterysense.py b/delegates/batterysense.py
+index 3137ab7..06f2b12 100644
+--- a/delegates/batterysense.py
++++ b/delegates/batterysense.py
+@@ -115,6 +115,11 @@ class BatterySense(SystemCalcDelegate):
+ 
+ 	@property
+ 	def temperature_service(self):
++		# The selection is only accessible in the GUI (DVCC section) when
++		# STS is enabled. When STS is off, or forced off by a BMS, behave
++		# as if it is set to default.
++		if not self.has_tsense:
++			return self.TEMPSERVICE_DEFAULT
+ 		return self._settings['temperatureservice']
+ 
+ 	@property
+diff --git a/tests/batterysense_test.py b/tests/batterysense_test.py
+index 284199d..b391793 100644
+--- a/tests/batterysense_test.py
++++ b/tests/batterysense_test.py
+@@ -339,6 +339,60 @@ class VoltageSenseTest(TestSystemCalcBase):
+ 				'/BatterySense/Temperature': 8}})
+ 
+ 
++	def test_temperature_service_ignored_when_tsense_off(self):
++		self._set_setting('/Settings/Services/Bol', 1)
++		self._set_setting('/Settings/SystemSetup/SharedTemperatureSense', 1)
++		self._set_setting('/Settings/SystemSetup/TemperatureService', 'com.victronenergy.temperature/3/Temperature')
++
++		self._add_device('com.victronenergy.battery.ttyO2',
++			product_name='battery',
++			values={
++				'/Dc/0/Voltage': 12.15,
++				'/Dc/0/Current': 5.3,
++				'/Dc/0/Power': 65,
++				'/Dc/0/Temperature': 8,
++				'/Soc': 15.3,
++				'/DeviceInstance': 2})
++		self._add_device('com.victronenergy.temperature.ttyO3',
++			product_name='temperature sensor',
++			values={
++				'/Temperature': 9,
++				'/TemperatureType': 0,
++				'/DeviceInstance': 3})
++
++		# STS on, selected sensor is used
++		self._update_values(9000)
++		self._check_values({
++			'/Dc/Battery/Temperature': 9,
++			'/Dc/Battery/TemperatureService': 'com.victronenergy.temperature.ttyO3',
++		})
++
++		# STS off or forced off, selection is ignored, battery is used
++		for tsense in (0, 2):
++			self._set_setting('/Settings/SystemSetup/SharedTemperatureSense', tsense)
++			self._update_values(9000)
++			self._check_values({
++				'/Dc/Battery/Temperature': 8,
++				'/Dc/Battery/TemperatureService': 'com.victronenergy.battery.ttyO2',
++			})
++
++		# nosensor is also ignored when STS is off
++		self._set_setting('/Settings/SystemSetup/TemperatureService', 'nosensor')
++		self._update_values(9000)
++		self._check_values({
++			'/Dc/Battery/Temperature': 8,
++			'/Dc/Battery/TemperatureService': 'com.victronenergy.battery.ttyO2',
++		})
++
++		# STS back on, selection is honoured again
++		self._set_setting('/Settings/SystemSetup/TemperatureService', 'com.victronenergy.temperature/3/Temperature')
++		self._set_setting('/Settings/SystemSetup/SharedTemperatureSense', 1)
++		self._update_values(9000)
++		self._check_values({
++			'/Dc/Battery/Temperature': 9,
++			'/Dc/Battery/TemperatureService': 'com.victronenergy.temperature.ttyO3',
++		})
++
+ 	def test_temperature_sense_order(self):
+ 		self._set_setting('/Settings/Services/Bol', 1)
+ 
+-- 
+2.43.0
+
