@@ -14,6 +14,7 @@ SRC_URI = " \
     file://dvcc-Only-apply-Pylontech-C-4-charge-current-floor-t.patch \
     file://add-Nucleo-to-list-of-devices-with-no-onboard-mkx.patch \
     file://set-a-ProductName-on-dbus.patch \
+    file://batterysense-ignore-selected-temperature-sensor-when-STS-is-off.patch \
     file://vedbus-don-t-lose-match-on-root-on-owner-change.patch;patchdir=ext/velib_python \
     file://dbusmonitor-skip-GetNameOwner-on-NameOwnerChanged.patch;patchdir=ext/velib_python \
     file://dbusmonitor-don-t-scan-a-service-twice-at-startup.patch;patchdir=ext/velib_python \
@@ -21,7 +22,7 @@ SRC_URI = " \
 "
 SRCREV = "999bd6665e7e1299c58e461d6342f64f90b48e67"
 S = "${WORKDIR}/git"
-PR = "5"
+PR = "6"
 
 RDEPENDS:${PN} = " \
     localsettings \
