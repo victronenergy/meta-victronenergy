@@ -1,0 +1,92 @@
+From f072e4b95cf80ce6fbd5a0e5c43fa05eed0637ad Mon Sep 17 00:00:00 2001
+From: Dr House <324004451+drHouse-gif@users.noreply.github.com>
+Date: Thu, 3 Dec 2026 11:41:38 +0200
+Subject: [PATCH 3/4] Release a channel's D-Bus connection when it stops or
+ fails to start
+
+Each channel opens its own connection in create(). stop() called close(), which
+releases the well-known name but not the connection, so one leaked on every disable,
+role change, teardown and failed start.
+
+stop() now disconnects in finally, and skips close() for a channel that never
+registered - a failed start, which otherwise raised. create() disconnects and
+re-raises if it fails after connecting.
+
+Tests in tests/test_leaks.py.
+
+Backport to v2.19: the try/except in create() wraps v2.19's own body of
+it, without the later channel_ids and device_class changes. The tests are
+left out: v2.19 has no tests/.
+
+(cherry picked from commit 92150597acefa8ee93a8907d419df20d3c040a18)
+---
+ shelly_device.py | 44 +++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 33 insertions(+), 11 deletions(-)
+
+diff --git a/shelly_device.py b/shelly_device.py
+index 92e8928..ad2d5b4 100644
+--- a/shelly_device.py
++++ b/shelly_device.py
+@@ -33,17 +33,25 @@ class ShellyChannel(object):
+ 	@classmethod
+ 	async def create(cls, bus_type, serial, channel_type_id, server, productid=0x0000, productName=None, shellyModel=None):
+ 		bus = await MessageBus(bus_type=bus_type).connect()
+-		c = cls(bus_type, bus, productid, serial, channel_type_id, server, productName, shellyModel)
+-		c.service = Service(bus, None)
+-		c.settings = await wait_for_settings(bus, itemsChanged=c.itemsChanged)
++		# Everything below runs on this connection. If any of it raises, create() never
++		# returns, so the caller has no channel to stop() and the connection would be
++		# orphaned (on every failed start, which is then retried). Drop it here and
++		# re-raise, so the one success path that returns c is the only one that keeps it.
++		try:
++			c = cls(bus_type, bus, productid, serial, channel_type_id, server, productName, shellyModel)
++			c.service = Service(bus, None)
++			c.settings = await wait_for_settings(bus, itemsChanged=c.itemsChanged)
+ 
+-		settings_base = f'/Settings/Devices/shelly_{serial}_{c._channel_id}/'
+-		await c.settings.add_settings(
+-			Setting(settings_base + 'ClassAndVrmInstance', 'switch:50', alias=f'instance_{c._serial}_{c._channel_id}')
+-		)
++			settings_base = f'/Settings/Devices/shelly_{serial}_{c._channel_id}/'
++			await c.settings.add_settings(
++				Setting(settings_base + 'ClassAndVrmInstance', 'switch:50', alias=f'instance_{c._serial}_{c._channel_id}')
++			)
+ 
+-		await c.ainit()
+-		return c
++			await c.ainit()
++			return c
++		except BaseException:
++			bus.disconnect()
++			raise
+ 
+ 	def __init__(self, bus_type, bus, productid, serial, channel_type_id, connection, productName, shellyModel=None):
+ 		self.service = None
+@@ -92,8 +100,22 @@ class ShellyChannel(object):
+ 		return True
+ 
+ 	async def stop(self):
+-		await self.service.close()
+-		self.service = None
++		# close() unexports the objects and releases the well-known name, but a released
++		# name is not a closed connection; the connection this channel was created on (see
++		# create()) has to be dropped too, or it leaks. Channels are stopped on every
++		# disable, role change and device teardown, so a leak here accumulates for the
++		# lifetime of the driver. Drop the connection in finally so a failing close() can't
++		# skip it. A channel whose start failed before a handler claimed the service name
++		# was never registered on the bus: there is nothing to close and close() would
++		# raise, so only close a service that was actually registered.
++		try:
++			if self.service is not None and self.service.name is not None:
++				await self.service.close()
++		finally:
++			self.service = None
++			if self.bus is not None:
++				self.bus.disconnect()
++				self.bus = None
+ 
+ 	# Reinitialize the callbacks without restarting the service.
+ 	async def reinit(self, rpc_callback, restart):
+-- 
+2.43.0
+
