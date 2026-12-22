@@ -1,0 +1,33 @@
+From 3c87fe8634e690ffaa2dff2a796a814a25ecedb1 Mon Sep 17 00:00:00 2001
+From: ReinvdZee <rvanderzee@victronenergy.com>
+Date: Wed, 14 Oct 2026 15:15:29 +0200
+Subject: [PATCH 1/4] Fix initial LightControls for CCT and white/black RGB
+ outputs
+
+_desired_value started as int 0, but _rgb2hsv indexes it to keep the previous
+hue and saturation, so LightControls stayed empty until the first D-Bus write.
+
+Backport to v2.19: the fix is in ainit(), which v2.19 has instead of
+handler_ainit(). The test is left out: v2.19 has no tests/.
+
+(cherry picked from commit 01736e6fec41b573da7e169b0d6d4dd0e5620c72)
+---
+ shelly_handlers.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/shelly_handlers.py b/shelly_handlers.py
+index 28ed0ba..b980f2c 100644
+--- a/shelly_handlers.py
++++ b/shelly_handlers.py
+@@ -881,7 +881,7 @@ class ShellyHandler_RGBW(ShellyHandler_switch_base, ThrottledUpdaterMixin):
+ 	_allowed_em_roles = ['acload'] # pvinverter and heatpump make no sense on a RGBW output.
+ 
+ 	async def ainit(self):
+-		self._desired_value = 0
++		self._desired_value = [0, 0, 0, 0, 0]
+ 		self._throttling_lock = asyncio.Lock()
+ 		self._throttling_runner_lock = asyncio.Lock()
+ 
+-- 
+2.43.0
+

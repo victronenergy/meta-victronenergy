@@ -2,8 +2,15 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://${S}/LICENSE;md5=824610c0b9d5c83da2edb0fab490487f"
 
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
-SRC_URI = "gitsm://github.com/victronenergy/dbus-shelly;branch=master;protocol=https"
+SRC_URI = " \
+    gitsm://github.com/victronenergy/dbus-shelly;branch=master;protocol=https \
+    file://Fix-initial-LightControls-for-CCT-and-white-black-RG.patch \
+    file://Use-the-forward-energy-counter-for-PV-inverters-with.patch \
+    file://Release-a-channel-s-D-Bus-connection-when-it-stops-o.patch \
+    file://Keep-the-color-of-an-RGB-light-when-its-channel-star.patch \
+"
 SRCREV = "16e6bdad69a0029fd747ec468206025576589f24"
+PR = "1"
 S = "${WORKDIR}/git"
 
 inherit daemontools-template gmakevelib python-compile useradd ve_package

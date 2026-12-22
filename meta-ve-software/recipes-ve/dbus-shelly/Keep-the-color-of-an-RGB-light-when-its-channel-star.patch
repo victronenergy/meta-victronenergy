@@ -1,0 +1,41 @@
+From 3783f9db406cc253f5d64aff3828e46f7225d254 Mon Sep 17 00:00:00 2001
+From: ReinvdZee <rvanderzee@victronenergy.com>
+Date: Thu, 17 Dec 2026 13:06:01 +0000
+Subject: [PATCH 4/4] Keep the color of an RGB light when its channel starts
+
+Enabling an RGB channel, or restarting the driver, turned the light
+black at 0% brightness: at the start of the channel,
+on_channel_type_changed() sent RGB.Set with the initial LightControls of
+[0, 0, 0, 0, 0]. Skip it until the channel has started, as the RGBCCT
+handler does.
+
+Tested on a Cerbo GX MK3 with a Shelly Pro RGBWW PM.
+
+https://github.com/victronenergy/venus/issues/1769
+
+Backport to v2.19: the test is left out: v2.19 has no tests/.
+
+Assisted-by: Claude Code:claude-opus-5-5
+
+(cherry picked from commit b27d1850fec1db7be9e4ec5d0147fb1a733397bf)
+---
+ shelly_handlers.py | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/shelly_handlers.py b/shelly_handlers.py
+index a0514c6..00559b1 100644
+--- a/shelly_handlers.py
++++ b/shelly_handlers.py
+@@ -922,6 +922,9 @@ class ShellyHandler_RGBW(ShellyHandler_switch_base, ThrottledUpdaterMixin):
+ 			pass
+ 
+ 	def on_channel_type_changed(self, channel, value):
++		# On init, keep the color and brightness of the device.
++		if not self._init_done:
++			return
+ 		if value == OutputType.RGB:
+ 			# Set white channel to 0 when switching to RGB
+ 			item = self.service.get_item(f'/SwitchableOutput/{self._channel_id}/LightControls')
+-- 
+2.43.0
+
