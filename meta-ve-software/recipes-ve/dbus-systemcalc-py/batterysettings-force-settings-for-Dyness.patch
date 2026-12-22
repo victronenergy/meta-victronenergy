@@ -1,0 +1,51 @@
+From 11c6f8d07f835cc773c3cd7d4c25ac3fe2aec033 Mon Sep 17 00:00:00 2001
+From: ReinvdZee <rvanderzee@victronenergy.com>
+Date: Tue, 24 Nov 2026 08:43:48 +0100
+Subject: [PATCH] Dyness batery settings
+
+https://github.com/victronenergy/venus-private/issues/724
+---
+ delegates/batterysettings.py | 3 ++-
+ tests/batterysense_test.py   | 4 ++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/delegates/batterysettings.py b/delegates/batterysettings.py
+index 50aa6a4..b2430f8 100644
+--- a/delegates/batterysettings.py
++++ b/delegates/batterysettings.py
+@@ -33,6 +33,7 @@ BATTERY_SOLUNA = 0xB02F
+ BATTERY_TAB = 0xB052
+ BATTERY_SSS = 0xB054
+ BATTERY_VOLTSMILE = 0xB055
++BATTERY_DYNESS = 0xB025
+ 
+ class BatterySettings(SystemCalcDelegate):
+ 	""" Manages battery settings for known batteries. At present
+@@ -53,7 +54,7 @@ class BatterySettings(SystemCalcDelegate):
+ 		if pid in (BATTERY_PYLONTECH, BATTERY_BYD, BATTERY_BYD_L, BATTERY_BYD_PREMIUM,
+ 				BATTERY_DISCOVER_AES, BATTERY_LEOCH, BATTERY_LBSA,
+ 				BATTERY_BSLBATT, BATTERY_BMZ, BATTERY_CEGASA, BATTERY_PELIO_L,
+-				BATTERY_ZYC, BATTERY_SUNWODA, BATTERY_TAB):
++				BATTERY_ZYC, BATTERY_SUNWODA, BATTERY_TAB, BATTERY_DYNESS):
+ 			self._settings['vsense'] = 2 # Forced Off
+ 			self._settings['tsense'] = 2 # Forced Off
+ 			self._settings['bol'] = 3 # Forced on
+diff --git a/tests/batterysense_test.py b/tests/batterysense_test.py
+index b391793..aeba055 100644
+--- a/tests/batterysense_test.py
++++ b/tests/batterysense_test.py
+@@ -710,9 +710,9 @@ class VoltageSenseTest(TestSystemCalcBase):
+ 		self._set_setting('/Settings/SystemSetup/SharedVoltageSense', 1)
+ 
+ 		# Pylontech, BYD, Discover AES, BSL-BATT, BMZ,
+-		# eTower, Cegasa, Pelio-L
++		# eTower, Cegasa, Pelio-L, Dyness
+ 		for product_id in (0xB009, 0xB00A, 0xB015, 0xB016, 0xB019,
+-				0xB021, 0xB005, 0xB028, 0xB029):
++				0xB021, 0xB005, 0xB028, 0xB029, 0xB025):
+ 			self._add_device('com.victronenergy.battery.ttyO2',
+ 				product_name='battery',
+ 				values={
+-- 
+2.43.0
+
