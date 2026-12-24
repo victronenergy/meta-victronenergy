@@ -136,6 +136,9 @@ if [ "$vrm_portal" = "2" ]; then
   permitopen+=("localhost:5900")  # VNC of gui-v1 for VRM
 
   for ip in "${extra_ips[@]}"; do
+    if [[ "$ip" == *:* ]]; then
+      ip="[$ip]"
+    fi
     permitopen+=("${ip}:80" "${ip}:443")
   done
 
