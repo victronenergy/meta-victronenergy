@@ -23,6 +23,37 @@ fi
 
 set -u
 
+validate_ipv4_or_ipv6_address()
+{
+  local script="
+import ipaddress
+import sys
+
+try:
+  ip = ipaddress.ip_address(sys.argv[1])
+except ValueError:
+  sys.exit(4)
+
+if getattr(ip, 'scope_id', None):
+  sys.exit(4)
+
+# Older Python versions don't look inside ::ffff:a.b.c.d themselves.
+ip = getattr(ip, 'ipv4_mapped', None) or ip
+
+# On Linux, connecting to the unspecified address reaches localhost.
+if ip.is_loopback or ip.is_unspecified:
+  sys.exit(6)
+"
+
+  python3 -c "$script" "$1" &>/dev/null
+}
+
+validate_port()
+{
+  local port="$1"
+  [[ "$port" =~ ^[0-9]{1,5}$ ]] && (( 10#$port >= 1 && 10#$port <= 65535 ))
+}
+
 # Idea taken from vnc_ssh_sender.py, to not rely on a potentially corrupt or
 # outdated public key file. The vnc_ssh_sender.py will take care of the private
 # key always being correct.
@@ -39,9 +70,7 @@ while read -r service; do
   addr=$(dbus-send --print-reply=literal --system --dest="$service" \
     /Mgmt/Connection com.victronenergy.BusItem.GetValue | awk 'NF>0{print $NF}')
 
-  # Use actual socket API to validate that this is an IPv6 or IPv4 address.
-  if python3 -c "import socket; print(socket.inet_pton(socket.AF_INET,  '$addr'))" &>/dev/null || \
-     python3 -c "import socket; print(socket.inet_pton(socket.AF_INET6, '$addr'))" &>/dev/null
+  if validate_ipv4_or_ipv6_address "$addr"
   then
     extra_ips+=("$addr")
   else
@@ -83,6 +112,9 @@ if garmin_wdu_settings_dbus_output=$(get_wdu_settings_data); then
 
         ip=${fields[0]}
         port=${fields[1]}
+
+        validate_ipv4_or_ipv6_address "$ip" || continue
+        validate_port "$port" || continue
 
         if [[ "$ip" == *:* ]]; then
             ip="[$ip]"
