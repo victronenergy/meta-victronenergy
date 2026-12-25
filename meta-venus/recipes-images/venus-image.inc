@@ -41,5 +41,8 @@ python () {
 
 fakeroot do_image_type() {
     echo "${VENUS_IMAGE_TYPE}" >${IMAGE_ROOTFS}/etc/venus/image-type
+    if [ -n "${VENUS_BETA_FEED}" ]; then
+        echo "${VENUS_BETA_FEED}" >${IMAGE_ROOTFS}/etc/venus/beta-feed
+    fi
 }
 addtask do_image_type after do_rootfs before do_image
