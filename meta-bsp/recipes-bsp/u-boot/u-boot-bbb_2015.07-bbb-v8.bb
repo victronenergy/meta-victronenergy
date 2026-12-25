@@ -15,6 +15,7 @@ SRC_URI = " \
     file://install.cmds \
 "
 SRC_URI[sha256sum] = "35f2d883ec2a0f839811fc97a735e087e626370bca41ba0c0e4f97a46adbc626"
+INSANE_SKIP += "src-uri-bad"
 
 do_compile:append () {
     mkimage -A arm -T script -C none -n 'Install Script' \
