@@ -13,7 +13,7 @@ SRC_URI = " \
     file://venus_rpc_bridge_template.conf \
     file://0001-Revert-Disable-shelly-service-by-default.patch \
 "
-SRCREV = "bc5f22a460253ca14dbc0f35bc7c5b674bada255"
+SRCREV = "53c281ff5fa70cdf640873cc92e5fe06c305d9d8"
 S = "${WORKDIR}/git"
 
 DAEMONTOOLS_RUN = "${@softlimit(d, data=100000000, stack=1000000, all=100000000)} ${bindir}/venus-platform"
