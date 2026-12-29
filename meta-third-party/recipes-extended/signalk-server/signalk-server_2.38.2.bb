@@ -22,7 +22,7 @@ SRC_URI = "\
     file://venus.json \
 "
 
-SRC_URI[sha256sum] = "1b823a8c6054af51fcca828bb30d92a61ed37eb3cd0ab5d9374747123135fde5"
+SRC_URI[sha256sum] = "d14ae302820da98d63c764f2bb51cc722c8b0703ed612c985836048f0eb74059"
 
 S = "${UNPACKDIR}/npm"
 
