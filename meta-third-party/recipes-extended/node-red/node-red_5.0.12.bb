@@ -8,7 +8,7 @@ SRC_URI = "\
     file://Omit-peer-deps-from-palette-installs.patch;apply=no \
     file://npm-shrinkwrap.json;subdir=${S} \
 "
-SRC_URI[sha256sum] = "3575bea4be2308a890a4510194ba475304eb12c6deef82c3c9f10fa7ea1690d3"
+SRC_URI[sha256sum] = "4a2927f1451be0c06152bef91315edff959a0aaedaecf66be409b10b0a560323"
 S = "${UNPACKDIR}/npm"
 
 RDEPENDS:${PN} = "nodejs-npm"
