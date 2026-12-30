@@ -1,3 +1,10 @@
+# Let websockets through, such as those of the dashboards; close other
+# requests, as nginx does by default.
+map $http_upgrade $node_red_connection {
+    default     upgrade;
+    ''          close;
+}
+
 server {
     listen                  1881 ssl;
     server_name             _;
@@ -14,17 +21,13 @@ server {
     }
 
     # Node-RED only accepts changes and websockets from a browser when the Host,
-    # including the port, equals the Origin.
+    # including the port, equals the Origin. Installing a node can take minutes.
     location / {
-        proxy_pass           http://127.0.0.1:1880;
-        proxy_set_header     Host $http_host;
-    }
-
-    location /comm {
         proxy_pass           http://127.0.0.1:1880;
         proxy_http_version   1.1;
         proxy_set_header     Upgrade $http_upgrade;
-        proxy_set_header     Connection "Upgrade";
+        proxy_set_header     Connection $node_red_connection;
         proxy_set_header     Host $http_host;
+        proxy_read_timeout   10m;
     }
 }
