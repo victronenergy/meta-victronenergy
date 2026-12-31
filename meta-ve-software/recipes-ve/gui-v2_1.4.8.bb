@@ -40,10 +40,13 @@ RDEPENDS:${DAEMON_PN} = "${PN}"
 DAEMONTOOLS_SCRIPT = ". /etc/profile.d/qt6.sh && exec ${@softlimit(d, data=768000000, stack=1000000, all=768000000)} ${bindir}/venus-gui-v2"
 
 UPSTREAM_CHECK_GITTAGREGEX = "v(?P<pver>\S+)"
+# TEMP: the extension manager changes are only on the fork, at
+# tag v1.4.8-extension-manager6.
 SRC_URI = " \
-    gitsm://github.com/victronenergy/gui-v2.git;branch=main;protocol=ssh;user=git \
+    gitsm://github.com/nmbath/gui-v2.git;branch=integration/extension-manager;protocol=ssh;user=git \
+    file://0001-GUI-plugins-install-gui-v2-plugin-compiler.py-as-a-p.patch \
 "
-SRCREV = "6a2a3fbf9b7887a2de15574a53a1347c6cee3fdb"
+SRCREV = "a76ff21725d754070c7a1be06b72261964b80a0c"
 S = "${WORKDIR}/git"
 
 do_install:append() {
@@ -53,8 +56,7 @@ do_install:append() {
 FILES:${PN}-plugin-compiler = " \
     ${bindir}/gui-v2-plugin-compiler.py \
     ${bindir}/gui-v2-branding-plugin-compiler.py \
-    ${bindir}/gui-v2-gxa-builder.py \
-    ${bindir}/gui-v2-gxb-builder.py \
+    ${bindir}/gui-v2-brand-plugin-builder.py \
     ${bindir}/branding-properties.json \
     ${bindir}/guiplugins-api.json \
 "

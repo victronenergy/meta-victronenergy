@@ -44,6 +44,9 @@ server {
 
     auth_request @remoteconsole-authproxy;
 
+    # Routes of other services, such as venus-extension-manager, under the site login.
+    include /etc/nginx/server.d/*.conf;
+
     # Browsers still cache, but will always revalidate.
     add_header Cache-Control "no-cache";
 
