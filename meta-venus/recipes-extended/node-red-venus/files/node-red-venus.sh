@@ -2,8 +2,6 @@
 exec 2>&1
 
 NODE_RED="/data/home/nodered/.node-red"
-DATA_MODULES="$NODE_RED/node_modules"
-VICTRON_MODULES="$DATA_MODULES/@victronenergy"
 
 get_setting() {
     dbus-send --print-reply=literal --system --type=method_call \
@@ -111,19 +109,6 @@ case $mode in
         exit 1
         ;;
 esac
-
-if [ ! -d $NODE_RED ]; then
-    mkdir -p "$NODE_RED"
-    mkdir -p "$DATA_MODULES"
-fi
-
-if [ -d $VICTRON_MODULES ]; then
-    rm -rf $VICTRON_MODULES
-fi
-
-if [ ! -f $VICTRON_MODULES ]; then
-    touch $VICTRON_MODULES
-fi
 
 move_secret
 rename_flows
