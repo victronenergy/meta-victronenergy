@@ -1,0 +1,32 @@
+From 27f4d1f214ae4a3364623f212ea2d45f772d35b1 Mon Sep 17 00:00:00 2001
+From: Mikhail Rudenko <mike.rudenko@gmail.com>
+Date: Mon, 10 May 2021 02:28:37 +0300
+Subject: [PATCH] Bluetooth: btbcm: Add entry for BCM43430B0 UART Bluetooth
+
+This patch adds the device ID for the BCM43430B0 module, found e.g. in
+certain revisions of AMPAK AP6212 chip. The required firmware file is
+named 'BCM43430B0.hcd'.
+
+Signed-off-by: Mikhail Rudenko <mike.rudenko@gmail.com>
+Signed-off-by: Marcel Holtmann <marcel@holtmann.org>
+
+Upstream-Status: Backport [27f4d1f214ae4a3364623f212ea2d45f772d35b1]
+---
+ drivers/bluetooth/btbcm.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/bluetooth/btbcm.c b/drivers/bluetooth/btbcm.c
+index 6c0a423..742067e 100644
+--- a/drivers/bluetooth/btbcm.c
++++ b/drivers/bluetooth/btbcm.c
+@@ -409,6 +409,7 @@ static const struct bcm_subver_table bcm_uart_subver_table[] = {
+ 	{ 0x4217, "BCM4329B1"   },	/* 002.002.023 */
+ 	{ 0x6106, "BCM4359C0"	},	/* 003.001.006 */
+ 	{ 0x4106, "BCM4335A0"	},	/* 002.001.006 */
++	{ 0x410c, "BCM43430B0"	},	/* 002.001.012 */
+ 	{ }
+ };
+ 
+-- 
+2.56.1
+
