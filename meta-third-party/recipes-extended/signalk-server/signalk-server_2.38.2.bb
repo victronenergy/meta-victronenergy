@@ -3,12 +3,13 @@ HOMEPAGE = "https://signalk.org/"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=34f8c1142fd6208a8be89399cb521df9"
 
-RDEPENDS:${PN} += "bash jq nodejs-npm util-linux-setpriv"
+RDEPENDS:${PN} += "bash jq nodejs-npm npm-with-clean-cache util-linux-setpriv"
 
 SRC_URI = "\
     npm://registry.npmjs.org;package=${BPN};version=${PV} \
     file://0001-package.json-no-more-optional-packages-signalk-venus.patch \
     file://0002-remove-signalk-server-setup-script.patch \
+    file://0003-clear-npm-s-cache-around-plugin-installs.patch \
     file://npm-shrinkwrap.json;subdir=${S} \
     file://canbus.json \
     file://defaults.json \

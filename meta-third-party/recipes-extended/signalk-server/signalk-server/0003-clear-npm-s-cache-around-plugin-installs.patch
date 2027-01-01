@@ -1,0 +1,18 @@
+From: Matthijs Vader <mvader@victronenergy.com>
+Subject: [PATCH] clear npm's cache around plugin installs and removals
+
+npm never clears its cache by itself, and it fills up the data partition.
+
+Upstream-Status: Inappropriate [Venus specific]
+---
+--- a/dist/modules.js
++++ b/dist/modules.js
+@@ -348,7 +348,7 @@
+             npm = (0, child_process_1.spawn)('npm.cmd', npmArgs, opts);
+         }
+         else {
+-            npm = (0, child_process_1.spawn)('npm', npmArgs, opts);
++            npm = (0, child_process_1.spawn)('npm-with-clean-cache', ['npm', ...npmArgs], opts);
+         }
+     }
+     npm.stdout.on('data', onData);

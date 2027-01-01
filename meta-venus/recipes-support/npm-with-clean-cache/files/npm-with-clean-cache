@@ -1,0 +1,18 @@
+#!/bin/sh
+
+# Run an npm command, and clear npm's cache after it: npm never does that
+# itself, and the cache fills up the data partition. Also clear it before, as
+# an interrupted install can have left a full one.
+#
+# Clearing the cache can make a running install fail, so the commands of one
+# user wait for each other, with a lock on the home directory.
+
+exec 9<"$HOME"
+flock 9
+
+# The same as npm cache clean --force, but faster.
+rm -rf "$HOME/.npm/_cacache"
+"$@"
+status=$?
+rm -rf "$HOME/.npm/_cacache"
+exit $status

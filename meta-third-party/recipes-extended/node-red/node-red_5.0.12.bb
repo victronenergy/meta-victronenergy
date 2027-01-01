@@ -5,13 +5,14 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=014f1a23c3da49aa929b21a96808ab22"
 
 SRC_URI = "\
     npm://registry.npmjs.org;package=${BPN};version=${PV} \
+    file://Clear-npm-s-cache-around-installs.patch;apply=no \
     file://Omit-peer-deps-from-palette-installs.patch;apply=no \
     file://npm-shrinkwrap.json;subdir=${S} \
 "
 SRC_URI[sha256sum] = "4a2927f1451be0c06152bef91315edff959a0aaedaecf66be409b10b0a560323"
 S = "${UNPACKDIR}/npm"
 
-RDEPENDS:${PN} = "nodejs-npm"
+RDEPENDS:${PN} = "nodejs-npm npm-with-clean-cache"
 
 inherit npm-online-install
 
@@ -19,6 +20,7 @@ do_install:prepend() {
     # Apply patch to remove update notification from tour
     cd ${WORKDIR}
     patch -p1 < ${UNPACKDIR}/Omit-peer-deps-from-palette-installs.patch || bbfatal "Failed to apply omit-peer patch"
+    patch -p1 < ${UNPACKDIR}/Clear-npm-s-cache-around-installs.patch || bbfatal "Failed to apply clear-cache patch"
 }
 
 do_install:append() {
