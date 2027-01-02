@@ -1,0 +1,47 @@
+From: Matthijs Vader <mvader@victronenergy.com>
+Subject: [PATCH] clear npm's cache around installs and removals
+
+npm never clears its cache by itself, and it fills up the data partition.
+
+Upstream-Status: Inappropriate [Venus specific]
+---
+--- a/npm-build/lib/node_modules/node-red/node_modules/@node-red/registry/lib/externalModules.js
++++ b/npm-build/lib/node_modules/node-red/node_modules/@node-red/registry/lib/externalModules.js
+@@ -401,7 +401,7 @@
+                 let extraArgs = triggerPayload.args || [];
+                 let args = [npmCli, 'install', ...extraArgs, '--', installSpec]
+                 log.trace(`${process.execPath} ${npmCli} ${JSON.stringify(args)}`);
+-                return exec.run(process.execPath, args, { cwd: installDir },true)
++                return exec.run('npm-with-clean-cache', [process.execPath, ...args], { cwd: installDir },true)
+             } else {
+                 log.trace("skipping npm install");
+             }
+--- a/npm-build/lib/node_modules/node-red/node_modules/@node-red/registry/lib/installer.js
++++ b/npm-build/lib/node_modules/node-red/node_modules/@node-red/registry/lib/installer.js
+@@ -274,7 +274,7 @@
+                 let extraArgs = triggerPayload.args || [];
+                 let args = [npmCli, 'install', ...extraArgs, '--', installName]
+                 log.trace(`${process.execPath} ${npmCli} ${JSON.stringify(args)}`);
+-                return exec.run(process.execPath, args, { cwd: installDir }, true)
++                return exec.run('npm-with-clean-cache', [process.execPath, ...args], { cwd: installDir }, true)
+             } else {
+                 log.trace("skipping npm install");
+             }
+@@ -464,7 +464,7 @@
+     const packDir = await fs.mkdtemp(path.join(os.tmpdir(),"nr-pack-"));
+     try {
+         try {
+-            await exec.run(process.execPath, [npmCli, 'pack', '--ignore-scripts', '--no-update-notifier', '--pack-destination', packDir, '--', url], { cwd: packDir }, false);
++            await exec.run('npm-with-clean-cache', [process.execPath, npmCli, 'pack', '--ignore-scripts', '--no-update-notifier', '--pack-destination', packDir, '--', url], { cwd: packDir }, false);
+         } catch(err) {
+             log.warn(log._("server.install.install-failed-url",{name:module,url:url}));
+             const e = new Error(log._("server.install.install-failed"));
+@@ -654,7 +654,7 @@
+                     let extraArgs = triggerPayload.args || [];
+                     let args = [npmCli, 'remove', ...extraArgs, '--', module]
+                     log.trace(`${process.execPath} ${npmCli} ${JSON.stringify(args)}`);
+-                    return exec.run(process.execPath, args, { cwd: installDir }, true)
++                    return exec.run('npm-with-clean-cache', [process.execPath, ...args], { cwd: installDir }, true)
+                 } else {
+                     log.trace("skipping npm uninstall");
+                 }
